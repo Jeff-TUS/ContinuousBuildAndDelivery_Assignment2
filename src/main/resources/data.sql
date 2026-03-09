@@ -1,39 +1,55 @@
 -- =========================
--- Restaurants
+-- First Example Restaurant
 -- =========================
 
-INSERT INTO restaurant (ID, NAME, OPENING_TIME, CLOSING_TIME) VALUES
-    (1, 'Pasta Palace', '17:00:00', '23:00:00'),
-    (2, 'Sushi Central', '12:00:00', '22:00:00'),
-    (3, 'Burger Barn', '11:00:00', '21:00:00');
+INSERT INTO RESTAURANT (NAME, OPENING_TIME, CLOSING_TIME) VALUES
+    ('Pasta Palace', '17:00:00', '21:00:00');
 
 -- =========================
 -- Tables for First Restaurant
 -- =========================
 
-INSERT INTO RESTAURANT_TABLE (ID, RESTAURANT_ID, CAPACITY) VALUES
-    (1, 1, 2),
-    (2, 1, 2),
-    (3, 1, 4),
-    (4, 1, 6);
+INSERT INTO RESTAURANT_TABLE (NAME, RESTAURANT_ID, CAPACITY) VALUES
+    ('Table 1', (SELECT id from RESTAURANT where name = 'Pasta Palace'), 2),
+    ('Table 2',(SELECT id from RESTAURANT where name = 'Pasta Palace'), 2),
+    ('Table 3',(SELECT id from RESTAURANT where name = 'Pasta Palace'), 4),
+    ('Table 4',(SELECT id from RESTAURANT where name = 'Pasta Palace'), 6);
+
+-- =========================
+-- Bookings for First Restaurant
+-- =========================
+INSERT INTO BOOKING (NUMBER_OF_GUESTS, BOOKING_START, BOOKING_END, TABLE_ID)
+    VALUES (2, '2026-03-01 20:00:00', '2026-03-01 22:00:00', 1);
+
+-- =========================
+-- Second Example Restaurant
+-- =========================
+INSERT INTO RESTAURANT (NAME, OPENING_TIME, CLOSING_TIME) VALUES
+    ('Sushi Central', '12:00:00', '21:30:00');
 
 -- =========================
 -- Tables for Second Restaurant
 -- =========================
 
-INSERT INTO RESTAURANT_TABLE (ID, RESTAURANT_ID, CAPACITY) VALUES
-    (5, 2, 2),
-    (6, 2, 4),
-    (7, 2, 4),
-    (8, 2, 8);
+INSERT INTO RESTAURANT_TABLE (NAME, RESTAURANT_ID, CAPACITY) VALUES
+    ('Table 1',(SELECT id from RESTAURANT where name = 'Sushi Central'), 2),
+    ('Table 2',(SELECT id from RESTAURANT where name = 'Sushi Central'), 4),
+    ('Table 3',(SELECT id from RESTAURANT where name = 'Sushi Central'), 4),
+    ('Table 4',(SELECT id from RESTAURANT where name = 'Sushi Central'), 8);
+
+-- =========================
+-- Third Example Restaurant
+-- =========================
+INSERT INTO RESTAURANT (NAME, OPENING_TIME, CLOSING_TIME) VALUES
+    ('Burger Barn', '11:00:00', '21:00:00');
 
 -- =========================
 -- Tables for Third Restaurant
 -- =========================
 
-INSERT INTO RESTAURANT_TABLE (ID, RESTAURANT_ID, CAPACITY) VALUES
-    (9, 3, 2),
-    (10, 3, 4),
-    (11, 3, 6),
-    (12, 3, 8);
+INSERT INTO RESTAURANT_TABLE (NAME, RESTAURANT_ID, CAPACITY) VALUES
+    ('Table 1',(SELECT id from RESTAURANT where name = 'Burger Barn'), 2),
+    ('Table 2',(SELECT id from RESTAURANT where name = 'Burger Barn'), 4),
+    ('Table 3',(SELECT id from RESTAURANT where name = 'Burger Barn'), 6),
+    ('Table 4',(SELECT id from RESTAURANT where name = 'Burger Barn'), 8);
 
